@@ -724,6 +724,11 @@ func supervisorServiceExtraEnv() []supervisorServiceEnvVar {
 		}
 	}
 
+	// Always set GC_AGENT=controller so beads hook events emitted by
+	// supervisor subprocesses carry a known actor and don't trigger
+	// immediate reconciler ticks (gascity #1204).
+	env["GC_AGENT"] = "controller"
+
 	keys := make([]string, 0, len(env))
 	for key := range env {
 		keys = append(keys, key)

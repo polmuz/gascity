@@ -801,6 +801,10 @@ func runSupervisor(stdout, stderr io.Writer) int {
 	})
 
 	// Load supervisor config.
+	// Identify all subprocesses as "controller" so beads hooks emit events
+	// with a known actor and the reconciler can filter them without Poke().
+	os.Setenv("GC_AGENT", "controller") //nolint:errcheck
+
 	supCfg, err := supervisor.LoadConfig(supervisor.ConfigPath())
 	if err != nil {
 		fmt.Fprintf(stderr, "gc supervisor: config: %v\n", err) //nolint:errcheck

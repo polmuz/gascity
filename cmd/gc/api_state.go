@@ -268,7 +268,7 @@ func (cs *controllerState) applyBeadEventToStores(evt events.Event) {
 			cached.ApplyEvent(evt.Type, evt.Payload)
 		}
 	}
-	if evt.Actor != "cache-reconcile" {
+	if evt.Actor != "cache-reconcile" && evt.Actor != "controller" {
 		cs.Poke()
 	}
 }

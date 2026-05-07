@@ -1836,6 +1836,25 @@ func TestControllerStateApplyCacheReconcileEventDoesNotPokeController(t *testing
 	}
 }
 
+func TestControllerStateApplyControllerEventDoesNotPokeController(t *testing.T) {
+	cs := &controllerState{
+		pokeCh: make(chan struct{}, 1),
+	}
+
+	cs.applyBeadEventToStores(events.Event{
+		Type:    events.BeadUpdated,
+		Actor:   "controller",
+		Subject: "bd-123",
+		Payload: json.RawMessage(`{"id":"bd-123"}`),
+	})
+
+	select {
+	case <-cs.pokeCh:
+		t.Fatal("controller event should not poke controller")
+	default:
+	}
+}
+
 func newControllerStateMutationHarness(t *testing.T) (*controllerState, string) {
 	t.Helper()
 
